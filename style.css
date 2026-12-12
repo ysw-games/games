@@ -1,0 +1,191 @@
+/* Hub: one screen, no scrolling. A bone band of three picks for today on top, then the four sites as
+   equal strata (basalt and chalk alternating; a checkerboard when they fold into two rows on a phone).
+   Palette from tokens.css (apps/shared/ui, copied in by build.mjs). */
+:root {
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.4;
+  word-break: keep-all;
+  --pad-x: clamp(16px, 2.4vw, 40px);
+  --pad-y: clamp(12px, 3.2vh, 36px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--basalt);
+  color: var(--bone);
+}
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+a { color: inherit; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* ---- today: 오늘 over the board column, the three picks over the other three ---- */
+.today {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  background: var(--bone);
+  color: var(--basalt);
+  border-bottom: 3px solid var(--basalt);
+}
+.today-h {
+  margin: 0;
+  padding: var(--pad-y) var(--pad-x) calc(var(--pad-y) * 0.8);
+  font-size: clamp(2rem, 5.6vh, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.pick {
+  display: block;
+  padding: var(--pad-y) var(--pad-x) calc(var(--pad-y) * 0.8);
+  text-decoration: none;
+  outline: none;
+}
+.pick b { display: block; font-size: 1.05rem; font-weight: 800; }
+.pick span { display: block; margin-top: 2px; font-size: clamp(1.25rem, min(3.3vh, 2vw), 1.75rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.pick em {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--water);
+  text-decoration-thickness: 0.22em;
+  text-underline-offset: 0.12em;
+  text-decoration-skip-ink: none;
+}
+.pick:hover em, .pick:focus-visible em { text-decoration-color: var(--basalt); }
+.pick:focus-visible { box-shadow: inset 0 0 0 3px var(--basalt); }
+.pick:active span { transform: translateY(1px); }
+
+/* ---- the four areas ---- */
+.areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.area {
+  --bg: var(--basalt); --fg: var(--bone); --line: var(--basalt-line);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--pad-y) var(--pad-x);
+  background: var(--bg);
+  color: var(--fg);
+}
+.area-sim, .area-arena { --bg: var(--chalk); --fg: var(--basalt); --line: var(--chalk-line); }
+
+.art { display: block; align-self: flex-start; width: auto; max-width: 100%; height: clamp(56px, 21vh, 210px); margin-bottom: clamp(10px, 2.6vh, 28px); }
+.area h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, min(5vh, 3.2vw), 3.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.area h2 a { display: inline-flex; align-items: center; gap: 0.32em; min-height: 44px; text-decoration: none; outline: none; }
+/* the site title opens the site: a heading with a chevron, never underlined like the game rows */
+.area h2 a::after {
+  content: '';
+  flex: none;
+  width: 0.36em;
+  height: 0.36em;
+  margin-top: 0.06em;
+  border-right: 0.12em solid currentColor;
+  border-top: 0.12em solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.12s ease-out;
+}
+.area h2 a:hover::after, .area h2 a:focus-visible::after { transform: translateX(0.12em) rotate(45deg); }
+.area h2 a:focus-visible { box-shadow: 0 0 0 3px var(--fg); }
+.pitch { margin: 0.5em 0 0; max-width: 22em; font-size: clamp(1.05rem, 2.5vh, 1.3rem); font-weight: 600; line-height: 1.4; }
+
+.titles {
+  list-style: none;
+  margin: auto 0 0;
+  padding: clamp(10px, 2.4vh, 24px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.4em, 1fr));
+  gap: 0 0.9em;
+  font-size: clamp(1.1rem, min(3.2vh, 1.8vw), 1.6rem);
+  font-weight: 800;
+}
+/* each game starts that game: a ruled row, a tap target of at least 44px */
+.titles li { border-top: 2px solid var(--fg); }
+.titles a {
+  display: flex;
+  align-items: center;
+  min-height: clamp(44px, 6.2vh, 60px);
+  padding: 0.2em 0;
+  text-decoration: none;
+  outline: none;
+  white-space: nowrap;
+  transition: transform 0.12s ease-out;
+}
+.titles a:hover, .titles a:focus-visible { transform: translateX(4px); box-shadow: inset 0 -4px 0 var(--water); }
+.titles a:focus-visible { outline: 3px solid var(--fg); outline-offset: 0; }
+
+/* art colours, written against the area's own ground so they read on basalt or chalk */
+.art .grid { stroke: var(--line); stroke-width: 2; }
+.art .sb { fill: #0f1214; }
+.art .sw { fill: var(--bone); }
+.art .last { fill: none; stroke: var(--water); stroke-width: 3; }
+.art .hex polygon { stroke: var(--bg); stroke-width: 3; }
+.art .court { fill: var(--chalkstone); stroke: var(--fg); stroke-width: 4; }
+.art .cline { stroke: var(--fg); stroke-width: 2.5; }
+.art .net { stroke: var(--basalt); stroke-width: 6; }
+.art .ball { fill: var(--bone); stroke: var(--basalt); stroke-width: 3; }
+.art .red { fill: var(--sandstone); }
+.art .grey { fill: var(--limestone); }
+.area-sports .red, .area-sports .grey { stroke: var(--basalt); stroke-width: 2; }
+.art .cells rect { fill: none; stroke: var(--fg); stroke-width: 5; }
+.art .wall { fill: var(--earth); }
+
+/* ---- footer: one compact line ---- */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 28px;
+  padding: 10px var(--pad-x) calc(10px + env(safe-area-inset-bottom));
+  border-top: 3px solid var(--bone);
+  font-size: var(--t-sm);
+}
+.foot p { margin: 0; }
+.foot a { margin-right: 1.4em; text-underline-offset: 3px; }
+.foot a:last-child { margin-right: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .titles a, .area h2 a::after { transition: none; }
+  .titles a:hover, .titles a:focus-visible { transform: none; }
+  .area h2 a:hover::after, .area h2 a:focus-visible::after { transform: rotate(45deg); }
+  .pick:active span { transform: none; }
+}
+
+/* ---- phone and narrow tablet: picks in a row of three, the areas in two rows of two ---- */
+@media (max-width: 900px) {
+  :root { font-size: 16px; --pad-x: 14px; --pad-y: 12px; }
+  .today { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .today-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
+  .pick { padding: 12px 10px 12px var(--pad-x); }
+  .pick + .pick { padding-left: 10px; }
+  .pick b { font-size: 0.94rem; }
+  .pick span { font-size: 1.12rem; }
+
+  .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* checkerboard: on two rows the lower pair swaps grounds */
+  .area-sports { --bg: var(--chalk); --fg: var(--basalt); --line: var(--chalk-line); }
+  .area-arena { --bg: var(--basalt); --fg: var(--bone); --line: var(--basalt-line); }
+  .art { height: clamp(40px, 9.5svh, 96px); margin-bottom: 10px; }
+  .area h2 { font-size: clamp(1.5rem, 3.6svh, 1.9rem); }
+  .pitch { font-size: 1rem; line-height: 1.35; }
+  .titles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; padding-top: 6px; font-size: 1.05rem; }
+  .area-board .titles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 6px; }
+  .titles a { min-height: 44px; padding: 0; }
+  .foot-say { display: none; }
+}
+/* short phones: the game rows need the room more than the one-line pitch */
+@media (max-width: 900px) and (max-height: 800px) {
+  .pitch { display: none; }
+  .art { height: clamp(40px, 8svh, 80px); }
+}

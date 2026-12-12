@@ -1,0 +1,83 @@
+/*
+ * Design tokens shared by every site (hub, board, sim; docs/FRAMEWORK.md "rock and bone").
+ * Plain CSS custom properties: the playground imports this file through Vite, the hub build copies it
+ * next to its own style.css. Change a value here and every site follows.
+ *
+ * Owner direction: no rounded-card kit, no small grey secondary text, big clear type, layout over
+ * boxes, water is the one accent (current item, last move, selection), no saturated green or yellow.
+ */
+:root {
+  /* palette */
+  --basalt: #22282b;
+  --chalk: #d9d4c7;
+  --bone: #f1ede4;
+  --water: #9fc3cf;
+  /* strata: data and terrain only */
+  --sandstone: #9c4f35;
+  --limestone: #6c7a80;
+  --chalkstone: #c4beb0;
+  --earth: #7d6f5c;
+  --moss: #5d6b4e;
+  --grey: #8f9590;
+  /* move quality (review badges only): the one place with a familiar green-yellow-red meaning scale,
+     muted to sit with rock and bone; solid fills with a basalt edge read on chalk and basalt alike */
+  --q-brilliant: #237a82;
+  --q-great: #3a64a0;
+  --q-best: #457f37;
+  --q-good: #7f9c62;
+  --q-inaccuracy: #d4a93a;
+  --q-mistake: #d9792e;
+  --q-blunder: #b03c2a;
+  --q-ink-dark: #22282b;
+  --q-ink-light: #f7f4ee;
+  /* rules and raised fields derived from the two grounds */
+  --basalt-2: #2c3337;
+  --basalt-line: #4a555a;
+  --chalk-2: #e4e0d6;
+  --chalk-line: #a9a395;
+
+  /* type: one family, hierarchy from size, weight and position (never from a grey colour) */
+  --font: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', system-ui, sans-serif;
+  --t-sm: 0.94rem;
+  --t-md: 1.12rem;
+  --t-lg: 1.45rem;
+  --t-xl: 2.2rem;
+  --t-xxl: clamp(2.8rem, 6.4vw, 5.2rem);
+  --w-bold: 800;
+
+  /* space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 18px;
+  --s-5: 28px;
+  --s-6: 44px;
+  --s-7: 72px;
+  --rule-w: 1px;
+  --radius: 2px;
+}
+
+/* Dark ground (board site, hub board half). */
+:root,
+[data-theme='basalt'] {
+  --ground: var(--basalt);
+  --field: var(--basalt-2);
+  --ink: var(--bone);
+  --rule: var(--basalt-line);
+  --mark: var(--water);
+  --sel-bg: var(--water);
+  --sel-ink: var(--basalt);
+  --warn: #d98a6c;
+}
+
+/* Light ground (sim site, hub sim half). */
+[data-theme='chalk'] {
+  --ground: var(--chalk);
+  --field: var(--chalk-2);
+  --ink: var(--basalt);
+  --rule: var(--chalk-line);
+  --mark: var(--basalt);
+  --sel-bg: var(--water);
+  --sel-ink: var(--basalt);
+  --warn: var(--sandstone);
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1ede4" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="매일 퍼즐 한 문제, 시뮬레이션 한 판, 경기 하나. 사람처럼 두는 봇과 보드게임 일곱 가지, 시뮬레이션 여섯, 배구와 세팍타크로와 컬링 시즌, 거점전과 망루전. 설치 없이 브라우저에서 바로 합니다." />
+    <title>보드게임, 시뮬레이션, 스포츠</title>
+    <link rel="canonical" href="https://games.ysw.kr/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="보드게임, 시뮬레이션, 스포츠" />
+    <meta property="og:description" content="매일 퍼즐 한 문제, 시뮬레이션 한 판, 경기 하나. 보드게임 일곱 가지와 시뮬레이션 여섯, 스포츠 시즌, 거점전과 망루전을 브라우저에서 바로 합니다." />
+    <meta property="og:url" content="https://games.ysw.kr/" />
+    <meta property="og:image" content="https://games.ysw.kr/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1 class="sr">보드게임, 시뮬레이션, 스포츠, 아레나</h1>
+
+    <section class="today" aria-labelledby="today-h">
+      <h2 id="today-h" class="today-h">오늘</h2>
+      <a class="pick" href="https://board.ysw.kr/chess/puzzle/" data-testid="hub-today-puzzle">
+        <b>오늘의 퍼즐</b>
+        <span><em>체스</em> 한 문제</span>
+      </a>
+      <a class="pick" href="https://sim.ysw.kr/extinction/" data-testid="hub-today-sim" data-rotate="sim">
+        <b>오늘의 판</b>
+        <span><em>멸종 전야</em> 한 판</span>
+      </a>
+      <a class="pick" href="https://sports.ysw.kr/volleyball/" data-testid="hub-today-sports" data-rotate="sports">
+        <b>오늘의 경기</b>
+        <span><em>배구</em> 한 경기</span>
+      </a>
+    </section>
+
+    <main class="areas">
+      <section class="area area-board" aria-labelledby="h-board">
+        <svg class="art" viewBox="0 0 240 160" aria-hidden="true"><g class="grid"><line x1="18" y1="12" x2="222" y2="12"/><line x1="18" y1="46" x2="222" y2="46"/><line x1="18" y1="80" x2="222" y2="80"/><line x1="18" y1="114" x2="222" y2="114"/><line x1="18" y1="148" x2="222" y2="148"/><line x1="18" y1="12" x2="18" y2="148"/><line x1="52" y1="12" x2="52" y2="148"/><line x1="86" y1="12" x2="86" y2="148"/><line x1="120" y1="12" x2="120" y2="148"/><line x1="154" y1="12" x2="154" y2="148"/><line x1="188" y1="12" x2="188" y2="148"/><line x1="222" y1="12" x2="222" y2="148"/></g><circle class="sb" cx="52" cy="46" r="15"/><circle class="sb" cx="86" cy="80" r="15"/><circle class="sb" cx="120" cy="46" r="15"/><circle class="sb" cx="86" cy="114" r="15"/><circle class="sb" cx="154" cy="114" r="15"/><circle class="sw" cx="154" cy="46" r="15"/><circle class="sw" cx="120" cy="80" r="15"/><circle class="sw" cx="154" cy="80" r="15"/><circle class="sw" cx="188" cy="114" r="15"/><circle class="last" cx="154" cy="80" r="6"/></svg>
+        <h2 id="h-board"><a href="https://board.ysw.kr/" data-testid="hub-board">보드게임</a></h2>
+        <p class="pitch">봇과 두고, 처음 배우고, 복기하고, 매일 퍼즐과 끝내기를 풉니다.</p>
+        <ul class="titles">
+          <li><a href="https://board.ysw.kr/chess/">체스</a></li>
+          <li><a href="https://board.ysw.kr/janggi/">장기</a></li>
+          <li><a href="https://board.ysw.kr/xiangqi/">샹치</a></li>
+          <li><a href="https://board.ysw.kr/shogi/">쇼기</a></li>
+          <li><a href="https://board.ysw.kr/baduk/">바둑</a></li>
+          <li><a href="https://board.ysw.kr/gomoku/">오목</a></li>
+          <li><a href="https://board.ysw.kr/reversi/">리버시</a></li>
+        </ul>
+      </section>
+
+      <section class="area area-sim" aria-labelledby="h-sim">
+        <svg class="art" viewBox="0 0 240 160" aria-hidden="true"><g class="hex"><polygon points="56.5,43.0 34.0,56.0 11.5,43.0 11.5,17.0 34.0,4.0 56.5,17.0" fill="#6c7a80"/><polygon points="101.5,43.0 79.0,56.0 56.5,43.0 56.5,17.0 79.0,4.0 101.5,17.0" fill="#9c4f35"/><polygon points="146.6,43.0 124.1,56.0 101.5,43.0 101.5,17.0 124.1,4.0 146.6,17.0" fill="#7d6f5c"/><polygon points="191.6,43.0 169.1,56.0 146.6,43.0 146.6,17.0 169.1,4.0 191.6,17.0" fill="#5d6b4e"/><polygon points="79.0,82.0 56.5,95.0 34.0,82.0 34.0,56.0 56.5,43.0 79.0,56.0" fill="#8f9590"/><polygon points="124.1,82.0 101.5,95.0 79.0,82.0 79.0,56.0 101.5,43.0 124.1,56.0" fill="#5d6b4e"/><polygon points="169.1,82.0 146.6,95.0 124.1,82.0 124.1,56.0 146.6,43.0 169.1,56.0" fill="#c4beb0"/><polygon points="214.1,82.0 191.6,95.0 169.1,82.0 169.1,56.0 191.6,43.0 214.1,56.0" fill="#6c7a80"/><polygon points="56.5,121.0 34.0,134.0 11.5,121.0 11.5,95.0 34.0,82.0 56.5,95.0" fill="#9c4f35"/><polygon points="101.5,121.0 79.0,134.0 56.5,121.0 56.5,95.0 79.0,82.0 101.5,95.0" fill="#7d6f5c"/><polygon points="146.6,121.0 124.1,134.0 101.5,121.0 101.5,95.0 124.1,82.0 146.6,95.0" fill="#8f9590"/><polygon points="191.6,121.0 169.1,134.0 146.6,121.0 146.6,95.0 169.1,82.0 191.6,95.0" fill="#5d6b4e"/></g></svg>
+        <h2 id="h-sim"><a href="https://sim.ysw.kr/">시뮬레이션</a></h2>
+        <p class="pitch">공룡, 도시, 땅, 숲, 새, 골짜기 가운데 하나를 맡아 끝까지 돌립니다.</p>
+        <ul class="titles">
+          <li><a href="https://sim.ysw.kr/extinction/" data-testid="hub-sim">멸종 전야</a></li>
+          <li><a href="https://sim.ysw.kr/city/" data-testid="hub-city">백년 도시</a></li>
+          <li><a href="https://sim.ysw.kr/land/" data-testid="hub-land">켜켜</a></li>
+          <li><a href="https://sim.ysw.kr/forest/" data-testid="hub-forest">숲그물</a></li>
+          <li><a href="https://sim.ysw.kr/song/" data-testid="hub-song">지저귐</a></li>
+          <li><a href="https://sim.ysw.kr/valley/" data-testid="hub-valley">메아리</a></li>
+        </ul>
+      </section>
+
+      <section class="area area-sports" aria-labelledby="h-sports">
+        <svg class="art" viewBox="0 0 240 160" aria-hidden="true"><rect class="court" x="20" y="44" width="200" height="104"/><line class="cline" x1="86" y1="44" x2="86" y2="148"/><line class="cline" x1="154" y1="44" x2="154" y2="148"/><line class="net" x1="120" y1="32" x2="120" y2="158"/><circle class="red" cx="44" cy="70" r="10"/><circle class="red" cx="44" cy="122" r="10"/><circle class="red" cx="68" cy="96" r="10"/><circle class="red" cx="100" cy="64" r="10"/><circle class="red" cx="100" cy="128" r="10"/><circle class="grey" cx="196" cy="70" r="10"/><circle class="grey" cx="196" cy="122" r="10"/><circle class="grey" cx="172" cy="96" r="10"/><circle class="grey" cx="140" cy="64" r="10"/><circle class="grey" cx="140" cy="128" r="10"/><circle class="ball" cx="120" cy="16" r="12"/></svg>
+        <h2 id="h-sports"><a href="https://sports.ysw.kr/">스포츠</a></h2>
+        <p class="pitch">벤치에서 작전을 짜고, 시즌을 치르며 선수를 키웁니다.</p>
+        <ul class="titles">
+          <li><a href="https://sports.ysw.kr/volleyball/" data-testid="hub-sports">배구</a></li>
+          <li><a href="https://sports.ysw.kr/sepak/" data-testid="hub-sepak">세팍타크로</a></li>
+          <li><a href="https://sports.ysw.kr/curling/" data-testid="hub-curling">컬링</a></li>
+        </ul>
+      </section>
+
+      <section class="area area-arena" aria-labelledby="h-arena">
+        <svg class="art" viewBox="0 0 240 160" aria-hidden="true"><g class="cells"><rect x="22" y="54" width="52" height="52"/><rect x="94" y="54" width="52" height="52"/><rect x="166" y="54" width="52" height="52"/></g><rect class="wall" x="52" y="6" width="30" height="30"/><rect class="wall" x="158" y="124" width="30" height="30"/><circle class="red" cx="30" cy="136" r="11"/><circle class="red" cx="92" cy="146" r="11"/><circle class="red" cx="126" cy="126" r="11"/><circle class="red" cx="214" cy="140" r="11"/><circle class="grey" cx="26" cy="22" r="11"/><circle class="grey" cx="112" cy="14" r="11"/><circle class="grey" cx="146" cy="34" r="11"/><circle class="grey" cx="210" cy="20" r="11"/></svg>
+        <h2 id="h-arena"><a href="https://arena.ysw.kr/">아레나</a></h2>
+        <p class="pitch">팀 대 팀 경기에서 감독이 되어 조합을 짜고 승부처를 고릅니다.</p>
+        <ul class="titles">
+          <li><a href="https://arena.ysw.kr/geojeom/" data-testid="hub-arena">거점전</a></li>
+          <li><a href="https://arena.ysw.kr/mangru/" data-testid="hub-mangru">망루전</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="foot-say">설치 없이 브라우저에서 바로 돌아갑니다.</p>
+      <p><a href="https://board.ysw.kr/bgp/engines/ENGINES-SOURCE.txt" data-testid="hub-license">엔진 라이선스와 소스</a> <a href="https://ysw-games-api.ysw.kr/v1/privacy">개인정보 안내</a></p>
+    </footer>
+
+    <script>
+      // 오늘의 판 and 오늘의 경기 turn with the date in Korea (UTC+9): every visitor gets the same pick
+      // on the same day. No storage, no request; without script the links stay on their defaults.
+      (function () {
+        var day = Math.floor((Date.now() + 9 * 3600e3) / 864e5);
+        var lists = {
+          sim: [['https://sim.ysw.kr/extinction/', '멸종 전야'], ['https://sim.ysw.kr/city/', '백년 도시'], ['https://sim.ysw.kr/land/', '켜켜'], ['https://sim.ysw.kr/forest/', '숲그물'], ['https://sim.ysw.kr/song/', '지저귐'], ['https://sim.ysw.kr/valley/', '메아리']],
+          sports: [['https://sports.ysw.kr/volleyball/', '배구'], ['https://sports.ysw.kr/sepak/', '세팍타크로'], ['https://sports.ysw.kr/curling/', '컬링']],
+        };
+        document.querySelectorAll('[data-rotate]').forEach(function (a) {
+          var l = lists[a.getAttribute('data-rotate')];
+          var p = l[day % l.length];
+          a.href = p[0];
+          a.querySelector('em').textContent = p[1];
+        });
+      })();
+    </script>
+  </body>
+</html>
